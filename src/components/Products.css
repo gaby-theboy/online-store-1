@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --ink:        #0a0a0c;
+  --surface:    #111116;
+  --panel:      #18181f;
+  --border:     rgba(255,255,255,0.07);
+  --accent-glow:#00c896;
+  --gold:       #d4af7a;
+  --text:       #e8e8f0;
+  --muted:      rgba(232,232,240,0.45);
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.products-root {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.products-header {
+  text-align: center;
+  padding: 90px 8% 72px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.products-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(0,200,150,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.products-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  font-weight: 400;
+  margin-bottom: 14px;
+  opacity: 0.8;
+  position: relative;
+}
+
+.products-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.products-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.8;
+  position: relative;
+}
+
+/* ── SECTION ── */
+.products-section {
+  padding: 0 8% 100px;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: fadeUp 0.8s 0.2s both;
+}
+
+.filter-left {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  cursor: pointer;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s var(--ease-out);
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #00c896, #00a07c);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(0,200,150,0.25);
+}
+
+.filter-count {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── PRODUCT GRID ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  animation: fadeUp 0.8s 0.3s both;
+}
+
+/* ── NOTIFICATION ── (same as Home) */
+.notification {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--panel);
+  border: 1px solid rgba(0,200,150,0.2);
+  color: var(--text);
+  padding: 18px 24px 18px 20px;
+  z-index: 1000;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,200,150,0.08);
+  max-width: 320px;
+  animation: toastIn 0.5s var(--ease-out) both;
+}
+.notification-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #00c896, #00a07c);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,200,150,0.3);
+}
+.notification-title {
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px;
+}
+.notification-msg {
+  font-size: 0.75rem; color: var(--muted);
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+}
+.notification-bar {
+  position: absolute; bottom: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, #00c896, #00a07c);
+  border-radius: 0 0 16px 16px;
+  animation: countdown 3.5s linear forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes countdown {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@media (max-width: 768px) {
+  .products-header { padding: 60px 5% 48px; }
+  .products-section { padding: 0 5% 80px; }
+  .product-grid { gap: 20px; }
+  .notification { bottom: 16px; right: 16px; left: 16px; max-width: none; }
+}

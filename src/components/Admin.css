@@ -1,0 +1,709 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─── TOKENS ─────────────────────────────────────── */
+:root {
+  --ink:        #0a0a0c;
+  --surface:    #111116;
+  --panel:      #18181f;
+  --border:     rgba(255, 255, 255, 0.08);
+  --glass:      rgba(255, 255, 255, 0.04);
+  --green:      #10b981;
+  --green-dark: #059669;
+  --green-deep: #047857;
+  --gold:       #d4af7a;
+  --text:       #e8e8f0;
+  --muted:      rgba(232, 232, 240, 0.50);
+  --red:        #f87171;
+  --red-bg:     rgba(239, 68, 68, 0.08);
+  --red-border: rgba(239, 68, 68, 0.25);
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── PAGE ───────────────────────────────────────── */
+.admin-container {
+  min-height: 100vh;
+  background: var(--ink);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 10% -10%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 110%, rgba(212, 175, 122, 0.05) 0%, transparent 55%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px 100px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+}
+
+/* ─── MAIN CARD ──────────────────────────────────── */
+.admin-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 44px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.50),
+    0 0 0 1px rgba(16, 185, 129, 0.04);
+  animation: adminFadeUp 0.7s var(--ease-out) both;
+}
+
+/* ─── ERROR / ACCESS DENIED CARD ────────────────── */
+.admin-card.error-card {
+  max-width: 440px;
+  text-align: center;
+  padding: 56px 40px;
+}
+
+.admin-card.error-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.admin-card.error-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ─── PAGE HEADER ────────────────────────────────── */
+.admin-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.admin-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 300;
+  color: #ffffff;
+  margin-bottom: 6px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.admin-subtitle {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.admin-top-links {
+  margin-top: 14px;
+}
+
+.admin-top-link {
+  display: inline-block;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--green);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.admin-top-link:hover {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.58);
+}
+
+/* ─── MESSAGES ───────────────────────────────────── */
+.admin-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: var(--green);
+  animation: adminFadeUp 0.4s both;
+}
+
+.admin-success::before {
+  content: '✓';
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.admin-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: var(--red);
+  line-height: 1.5;
+  animation: adminFadeUp 0.4s both;
+}
+
+.admin-error::before {
+  content: '⚠';
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── FORM ───────────────────────────────────────── */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Side-by-side row */
+.admin-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ─── FORM GROUP ─────────────────────────────────── */
+.admin-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-helper-text {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.admin-form .form-group label {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.admin-form .form-group:focus-within label {
+  color: var(--gold);            /* gold focus label for admin       */
+}
+
+/* ─── INPUTS / TEXTAREA / SELECT ─────────────────── */
+.admin-form .form-group input,
+.admin-form .form-group textarea,
+.admin-form .form-group select {
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #ffffff;                /* ✅ typed text bright white       */
+  caret-color: var(--gold);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.admin-form .form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.admin-form .form-group input::placeholder,
+.admin-form .form-group textarea::placeholder {
+  color: rgba(232, 232, 240, 0.25);
+}
+
+/* Focus — gold tint for admin */
+.admin-form .form-group input:focus,
+.admin-form .form-group textarea:focus,
+.admin-form .form-group select:focus {
+  border-color: rgba(212, 175, 122, 0.50);
+  background: rgba(212, 175, 122, 0.04);
+  box-shadow: 0 0 0 3px rgba(212, 175, 122, 0.09);
+  color: #ffffff;
+}
+
+/* Autofill override */
+.admin-form .form-group input:-webkit-autofill,
+.admin-form .form-group input:-webkit-autofill:hover,
+.admin-form .form-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 40px #18181f inset;
+  transition: background-color 9999s ease-in-out 0s;
+  caret-color: var(--gold);
+}
+
+/* ─── SELECT SPECIFIC ────────────────────────────── */
+.admin-form .form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(212,175,122,0.5)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.admin-form .form-group select option {
+  background: #18181f;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+/* ─── FEATURED SELECT CONTROL ────────────────────── */
+.admin-form .form-group.featured-control select {
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.20);
+  padding: 10px 40px 10px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+
+  /* default grey chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(203,213,225,0.5)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+
+  transition:
+    border-color  0.25s ease,
+    background    0.25s ease,
+    color         0.25s ease,
+    box-shadow    0.25s ease,
+    transform     0.15s ease;
+}
+
+/* Focus state */
+.admin-form .form-group.featured-control select:focus {
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* ── Not Featured ── */
+.admin-form .form-group.featured-control.is-not-featured select {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.admin-form .form-group.featured-control.is-not-featured label {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ── Featured ── */
+.admin-form .form-group.featured-control.is-featured select {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.18),
+    rgba(5, 150, 105, 0.18)
+  );
+
+  /* green chevron when featured */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(16,185,129,0.8)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+
+  color: #eafff7;
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.12),
+    0 4px 16px rgba(16, 185, 129, 0.10);
+}
+
+.admin-form .form-group.featured-control.is-featured label {
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+/* Options dark background */
+.admin-form .form-group.featured-control select option {
+  background: #18181f;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ─── CHECKBOX ───────────────────────────────────── */
+.admin-form .form-group.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.admin-form .form-group.checkbox:hover {
+  background: rgba(212, 175, 122, 0.04);
+  border-color: rgba(212, 175, 122, 0.2);
+}
+
+.admin-form .form-group.checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.admin-form .form-group.checkbox label {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--text);
+  font-weight: 400;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* ─── SUBMIT BUTTON ──────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 50%, var(--green-deep) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 6px 24px rgba(16, 185, 129, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: filter 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-out);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.10) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.btn-primary:hover:not(:disabled)::before { transform: translateX(100%); }
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 32px rgba(16, 185, 129, 0.42);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+.btn-primary:disabled {
+  opacity: 0.50;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── UPLOADED PRODUCTS SECTION ──────────────────── */
+.admin-uploaded-section {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.admin-uploaded-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: #ffffff;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.section-count {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.uploaded-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ─── PRODUCT MINI CARD ──────────────────────────── */
+.uploaded-product-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s, border-color 0.3s;
+}
+
+.uploaded-product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 122, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.uploaded-product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.uploaded-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out), filter 0.4s;
+  filter: brightness(0.90) saturate(0.85);
+}
+
+.uploaded-product-card:hover .uploaded-product-image img {
+  transform: scale(1.06);
+  filter: brightness(1) saturate(1.05);
+}
+
+.featured-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.uploaded-product-info {
+  padding: 16px;
+}
+
+.uploaded-product-info h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #ffffff;              /* ✅ white product name             */
+  margin: 0 0 5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featured-badge-inline {
+  display: inline-flex;
+  margin: 2px 0 8px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-category {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 500;
+  margin: 0 0 6px;
+  opacity: 0.85;
+}
+
+.product-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);          /* ✅ gold price                     */
+  margin: 6px 0;
+}
+
+.product-uploaded {
+  font-size: 0.62rem;
+  color: var(--muted);
+  font-weight: 300;
+  margin: 6px 0 12px;
+  letter-spacing: 0.02em;
+}
+
+/* ─── DELETE BUTTON ──────────────────────────────── */
+.delete-btn {
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  box-shadow: none;
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.14);
+  transform: translateY(-1px);
+  filter: none;
+}
+
+/* ─── ADMIN INFO BOX ─────────────────────────────── */
+.admin-info {
+  margin-top: 40px;
+  padding: 24px 28px;
+  background: rgba(212, 175, 122, 0.04);
+  border: 1px solid rgba(212, 175, 122, 0.12);
+  border-radius: 14px;
+}
+
+.admin-info h3 {
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.admin-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-info li {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.6;
+  padding-left: 20px;
+  position: relative;
+}
+
+.admin-info li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────── */
+@keyframes adminFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .admin-container {
+    padding: 40px 16px 80px;
+    align-items: flex-start;
+  }
+
+  .admin-card {
+    padding: 32px 22px 28px;
+    border-radius: 16px;
+  }
+
+  .admin-form .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form .form-group input,
+  .admin-form .form-group textarea,
+  .admin-form .form-group select {
+    font-size: 16px; /* prevents iOS zoom */
+  }
+
+  .uploaded-products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+}

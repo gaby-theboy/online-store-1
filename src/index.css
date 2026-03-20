@@ -1,0 +1,304 @@
+/* ============================================
+   INDEX.CSS — LUXURY DARK EDITION
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─── DESIGN TOKENS ─────────────────────────── */
+:root {
+  --ink:         #0a0a0c;
+  --surface:     #111116;
+  --panel:       #18181f;
+  --border:      rgba(255, 255, 255, 0.07);
+  --glass:       rgba(255, 255, 255, 0.04);
+  --accent:      #c9f0dd;
+  --accent-glow: #00c896;
+  --gold:        #d4af7a;
+  --text:        #e8e8f0;
+  --muted:       rgba(232, 232, 240, 0.45);
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   28px;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  color-scheme: dark;
+  color: var(--text);
+  background-color: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── RESET ──────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ─── BODY + NOISE OVERLAY ───────────────────── */
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 200, 150, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(212, 175, 122, 0.05) 0%, transparent 55%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* Noise grain over entire app */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ─── ROOT SHELL ─────────────────────────────── */
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* ─── TYPOGRAPHY ─────────────────────────────── */
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+h4, h5, h6 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  color: var(--text);
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s var(--ease-out);
+}
+
+a:hover {
+  color: var(--text);
+}
+
+strong, b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+em, i {
+  font-style: italic;
+  color: var(--gold);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ─── MEDIA ──────────────────────────────────── */
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  filter: brightness(0.92) saturate(0.9);
+  transition: filter 0.5s var(--ease-out);
+}
+
+/* ─── BUTTONS ────────────────────────────────── */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: 'DM Sans', sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  border-radius: 0;
+  padding: 0;
+  transition: color 0.3s var(--ease-out);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 1px solid rgba(0, 200, 150, 0.5);
+  outline-offset: 3px;
+}
+
+/* ─── FORM ELEMENTS ──────────────────────────── */
+input,
+textarea,
+select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: inherit;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(0, 200, 150, 0.4);
+  background: rgba(0, 200, 150, 0.04);
+  box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.08);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) var(--ink);
+}
+
+/* ─── SELECTION ──────────────────────────────── */
+::selection {
+  background: rgba(0, 200, 150, 0.25);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(0, 200, 150, 0.25);
+  color: #fff;
+}
+
+/* ─── FOCUS RING ─────────────────────────────── */
+:focus-visible {
+  outline: 1px solid rgba(0, 200, 150, 0.5);
+  outline-offset: 3px;
+}
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 200, 150, 0.15); }
+  50%       { box-shadow: 0 0 40px rgba(0, 200, 150, 0.30); }
+}
+
+@keyframes countdown {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 20px;
+    --radius-md: 12px;
+  }
+
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.3rem; }
+}

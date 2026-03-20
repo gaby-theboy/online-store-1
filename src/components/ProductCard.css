@@ -1,0 +1,253 @@
+/* =============================================
+   PRODUCT CARD — LUXURY DARK EDITION
+   ============================================= */
+
+/* ── CARD SHELL ──────────────────────────────── */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: cardRise 0.6s var(--ease-out) both;
+  transition:
+    transform    0.45s var(--ease-out),
+    box-shadow   0.45s var(--ease-out),
+    border-color 0.35s;
+}
+
+.card:nth-child(1) { animation-delay: 0.00s; }
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:nth-child(5) { animation-delay: 0.32s; }
+.card:nth-child(6) { animation-delay: 0.40s; }
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(52, 211, 153, 0.15);
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+/* ── IMAGE WRAPPER ───────────────────────────── */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 320px;
+  overflow: hidden;
+  background: #111116;
+  flex-shrink: 0;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition:
+    transform 0.8s var(--ease-out),
+    filter    0.5s;
+  filter: brightness(0.92) saturate(0.88);
+}
+
+.card:hover .card-img-wrap img {
+  transform: scale(1.07);
+  filter: brightness(1.0) saturate(1.08);
+}
+
+/* ── TAG BADGE ───────────────────────────────── */
+.card-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.tag-new {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.tag-sale {
+  background: rgba(212, 175, 122, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 122, 0.3);
+}
+
+/* ── CARD BODY ───────────────────────────────── */
+.card-body {
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+/* ── PRODUCT NAME ────────────────────────────── */
+.card-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── PRICE ───────────────────────────────────── */
+.card-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #34d399;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* ── BUTTONS ROW ─────────────────────────────── */
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* shared pill base */
+.card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  transition:
+    filter       0.3s,
+    box-shadow   0.3s,
+    transform    0.3s var(--ease-out),
+    background   0.3s,
+    color        0.3s,
+    border-color 0.3s;
+}
+
+/* ── ADD TO BAG ──────────────────────────────── */
+.btn-add {
+  background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow:
+    0 4px 20px rgba(16, 185, 129, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* shimmer sweep on hover */
+.btn-add::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.btn-add:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-add:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 8px 32px rgba(16, 185, 129, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.btn-add:active {
+  transform: translateY(0px);
+  filter: brightness(0.95);
+}
+
+.btn-add.is-added {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+  filter: none;
+  transform: none;
+}
+
+/* ── VIEW DETAILS ────────────────────────────── */
+.btn-view {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(232, 232, 240, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-view:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn-view:active {
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 600px) {
+  .card-img-wrap {
+    max-height: 250px;
+  }
+
+  .card-body {
+    padding: 18px 16px 20px;
+    gap: 8px;
+  }
+
+  .card-name  { font-size: 0.95rem; }
+  .card-price { font-size: 1.1rem; }
+
+  .card-btn {
+    height: 42px;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+  }
+
+  .card-actions {
+    gap: 9px;
+    margin-top: 10px;
+  }
+}
